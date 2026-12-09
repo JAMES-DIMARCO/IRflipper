@@ -4,7 +4,7 @@ IR Flipper is a small device that records the signal from an infrared remote con
 
 It is a personal project written in C for a Microchip PIC18F57Q43 microcontroller.
 
-> **[PHOTO: finished build]**
+<img width="696" height="477" alt="image" src="https://github.com/user-attachments/assets/aa875851-6016-4858-9649-8b4e67d24a37" />
 
 ---
 
@@ -22,10 +22,6 @@ The firmware expects these connections (set in `mcc_generated_files/system/src/p
 | RB0 | `IR_LED`  | IR LED, driven by the PWM2 module |
 | RD6 | `GRN_LED` | Green status LED (on while recording) |
 | RD7 | `RED_LED` | Red status LED (on while sending) |
-
-> **[BOARD: name of the development board or custom PCB used]**
->
-> **[WIRING DIAGRAM / SCHEMATIC: image or link]**
 
 ### Recording
 
@@ -46,8 +42,6 @@ The firmware expects these connections (set in `mcc_generated_files/system/src/p
 - At startup the firmware turns off the ADC and uses the Peripheral Module Disable (PMD) registers to shut down peripherals it doesn't use.
 - Timer0 runs from the low-frequency internal oscillator (LFINTOSC). It interrupts about every 16.9 seconds. On each interrupt the firmware alternates between putting the chip to sleep (LEDs, timers, PWM, and button interrupts off) and waking it back up.
 
-> **[MEASUREMENT: current draw when awake / asleep, and supply voltage used]**
-
 ### Code layout
 
 | File | What it contains |
@@ -60,36 +54,8 @@ All work happens in interrupts. The pin-change interrupt handles both buttons an
 
 ---
 
-## How to build
-
-### Tools
-
-These versions are the ones recorded in the project files:
-
-- **MPLAB X IDE** (Microchip)
-- **XC8 compiler v3.10**
-- **PIC18F-Q device pack v1.28.451** (`PIC18F-Q_DFP`)
-- **MPLAB Code Configurator (MCC) v5.6.3** with Melody. You only need this to change the peripheral setup.
-- A programmer/debugger. The project is configured for **nEDBG**, the on-board debugger used on Microchip Curiosity Nano boards.
-
-### Steps
-
-1. Open MPLAB X and choose **File → Open Project**, then select this repository's folder (the one containing `nbproject/`).
-2. If MPLAB X asks for the XC8 compiler or the device pack, install the versions listed above.
-3. Click **Clean and Build** (the hammer-and-broom icon). The output file is `dist/default/production/IRFlipperProject.X.production.hex`.
-4. Connect the board over USB and click **Make and Program Device**.
-5. Wire the IR receiver, IR LED, buttons, and status LEDs as shown in the pin table above.
-
 ### Using it
 
 1. Press **Record**. The green LED turns on.
 2. Point a remote at the IR receiver and press a button on the remote.
 3. Press **Send**. The red LED lights while the signal is sent from the IR LED.
-
----
-
-## Testing
-
-> **[TEST RESULTS: which remotes/devices it was tested with, and whether playback worked for each]**
->
-> **[OPTIONAL: oscilloscope or logic-analyzer captures comparing the original remote signal to the replayed signal]**
